@@ -4,25 +4,22 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, CheckCircle } from 'lucide-react';
 
-const pestOptions = [
-  { value: 'General Pest Control', label: 'General Pest Control' },
-  { value: 'Rodents', label: 'Rodents / Rats / Mice' },
-  { value: 'Bed Bugs', label: 'Bed Bugs' },
-  { value: 'Termites', label: 'Termites / Fungus' },
-  { value: 'Roaches', label: 'Roaches' },
-  { value: 'Birds', label: 'Bird / Flies Abatement' },
-  { value: 'Heat Treatment', label: 'Heat Treatment' },
-  { value: 'Freezing Treatment', label: 'Freezing Treatment' },
+const serviceOptions = [
+  { value: 'AC Repair', label: 'AC Repair' },
+  { value: 'Heating Repair', label: 'Heating Repair' },
+  { value: 'HVAC Installation', label: 'HVAC Installation' },
+  { value: 'Maintenance', label: 'Maintenance' },
+  { value: 'Indoor Air Quality', label: 'Indoor Air Quality' },
   { value: 'Other', label: 'Other' },
 ];
 
 export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [selectedPests, setSelectedPests] = useState<string[]>([]);
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
 
-  const togglePest = (value: string) => {
-    setSelectedPests((prev) =>
+  const toggleService = (value: string) => {
+    setSelectedServices((prev) =>
       prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
     );
   };
@@ -37,7 +34,7 @@ export default function ContactSection() {
       name: formData.get('name'),
       email: formData.get('email'),
       phone: formData.get('phone'),
-      pestTypes: selectedPests,
+      services: selectedServices,
       message: formData.get('message'),
     };
 
@@ -50,7 +47,7 @@ export default function ContactSection() {
 
       if (response.ok) {
         setSubmitStatus('success');
-        setSelectedPests([]);
+        setSelectedServices([]);
         (e.target as HTMLFormElement).reset();
       } else {
         setSubmitStatus('error');
@@ -63,55 +60,56 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-gray-100 relative">
+    <section id="contact" className="py-24 bg-[#f5f5f5] relative">
       <div className="absolute top-0 left-0 w-full h-1/2 bg-[var(--color-primary)] z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-gray-200">
 
-          {/* Contact Information — always blue bg */}
+          {/* Contact Information */}
           <div className="lg:w-2/5 bg-[var(--color-primary)] text-white p-10 md:p-14 flex flex-col justify-between">
             <div>
-              <h3 className="text-3xl font-extrabold mb-4">Get a Free Quote</h3>
-              <p className="text-blue-100 mb-10 text-lg">
-                Fill out the form and our team will get back to you within 24 hours to schedule your free inspection.
+              <h3 className="text-3xl font-extrabold mb-4">Get in Touch</h3>
+              <p className="text-white/70 mb-10 text-lg">
+                Fill out the form and our team will get back to you within 24 hours to schedule your service.
               </p>
 
               <div className="space-y-8">
-                <a href="tel:8884282636" className="flex items-center text-xl font-bold group">
+                <a href="tel:12054719474" className="flex items-center text-xl font-bold group">
                   <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 group-hover:bg-white/20 transition-colors">
                     <Phone className="h-5 w-5 text-[var(--color-accent)]" />
                   </div>
-
-                  <div className="flex flex-col">
-                    <span>(888) 428-AMEN</span>
-                    <span className="text-lg font-medium opacity-80">(888) 428-2636</span>
-                  </div>
+                  (205) 471-9474
                 </a>
 
-                <a href="mailto:NoMorePests@AmenPestControl.com" className="flex items-center text-lg font-medium group">
+                <a href="mailto:hvacrescues@gmail.com" className="flex items-center text-lg font-medium group">
                   <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 group-hover:bg-white/20 transition-colors">
                     <Mail className="h-5 w-5 text-[var(--color-accent)]" />
                   </div>
-                  NoMorePests@AmenPestControl.com
+                  hvacrescues@gmail.com
                 </a>
 
-                <div className="flex items-center text-lg font-medium">
-                  <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4">
+                <div className="flex items-start text-lg font-medium">
+                  <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
                     <MapPin className="h-5 w-5 text-[var(--color-accent)]" />
                   </div>
-                  Santa Monica, CA
+                  <div>
+                    1507 Josephine St, Jasper, AL, 35501
+                    <div className="text-sm text-white/60 mt-1">
+                      Serving: Walker County, Jasper, Cullman County, Cullman
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="mt-16 pt-8 border-t border-white/10">
-              <p className="font-medium text-blue-100">Guaranteed response time within 24 hours.</p>
+              <p className="font-medium text-white/60">Your Comfort is Our Mission</p>
             </div>
           </div>
 
-          {/* Form — white bg with dark text */}
+          {/* Form */}
           <div className="lg:w-3/5 p-10 md:p-14 bg-white">
             {submitStatus === 'success' ? (
               <motion.div
@@ -170,29 +168,29 @@ export default function ContactSection() {
                   />
                 </div>
 
-                {/* Pest Issue Checkboxes */}
+                {/* Service Checkboxes */}
                 <div>
-                  <label className="block text-sm font-bold text-gray-800 mb-3">Pest Issue(s) — Select all that apply</label>
+                  <label className="block text-sm font-bold text-gray-800 mb-3">Service Needed — Select all that apply</label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {pestOptions.map((option) => (
+                    {serviceOptions.map((option) => (
                       <label
                         key={option.value}
-                        className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border cursor-pointer transition-all text-sm font-medium ${selectedPests.includes(option.value)
-                          ? 'bg-blue-50 border-[var(--color-primary)] text-[var(--color-primary)] ring-1 ring-[var(--color-primary)]'
+                        className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border cursor-pointer transition-all text-sm font-medium ${selectedServices.includes(option.value)
+                          ? 'bg-cyan-50 border-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]'
                           : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400'
                           }`}
                       >
                         <input
                           type="checkbox"
                           className="sr-only"
-                          checked={selectedPests.includes(option.value)}
-                          onChange={() => togglePest(option.value)}
+                          checked={selectedServices.includes(option.value)}
+                          onChange={() => toggleService(option.value)}
                         />
-                        <span className={`flex-shrink-0 w-4 h-4 rounded border flex items-center justify-center ${selectedPests.includes(option.value)
-                          ? 'bg-[var(--color-primary)] border-[var(--color-primary)]'
+                        <span className={`flex-shrink-0 w-4 h-4 rounded border flex items-center justify-center ${selectedServices.includes(option.value)
+                          ? 'bg-[var(--color-accent)] border-[var(--color-accent)]'
                           : 'border-gray-400 bg-white'
                           }`}>
-                          {selectedPests.includes(option.value) && (
+                          {selectedServices.includes(option.value) && (
                             <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                           )}
                         </span>
@@ -209,7 +207,7 @@ export default function ContactSection() {
                     id="message"
                     rows={4}
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] outline-none transition-all resize-none placeholder-gray-400"
-                    placeholder="Tell us about the problem you're experiencing..."
+                    placeholder="Tell us about the HVAC issue you're experiencing..."
                   ></textarea>
                 </div>
 
@@ -223,11 +221,11 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white font-bold text-lg py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[var(--color-warm)] hover:bg-orange-600 text-white font-bold text-lg py-4 px-8 rounded-lg transition-all shadow-md hover:shadow-lg hover:shadow-orange-500/30 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? 'Sending Request...' : 'Get Your Free Quote'}
+                    {isSubmitting ? 'Sending Request...' : 'Request Service'}
                   </button>
-                  <p className="text-center text-gray-500 text-sm mt-4">No commitment required. 100% free inspection.</p>
+                  <p className="text-center text-gray-500 text-sm mt-4">We respond within 24 hours.</p>
                 </div>
               </form>
             )}

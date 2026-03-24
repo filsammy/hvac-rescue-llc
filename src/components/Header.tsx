@@ -1,76 +1,58 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { Phone, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/services', label: 'Services' },
-    { href: '/about', label: 'About Us' },
-    { href: '/#why-us', label: 'Why Us' },
-    { href: '/#testimonials', label: 'Reviews' },
+    { href: '/#contact', label: 'Contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm border-b border-gray-100">
+    <header className="fixed top-0 z-50 w-full bg-[var(--color-primary)]/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-24">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center">
-              <Image
-                src="https://static.wixstatic.com/media/611f73_4042eb5a013b4bfeb41498deb1d45fdc~mv2.png/v1/fill/w_124,h_67,al_c,q_85,enc_avif,quality_auto/Logo.png"
-                alt="AMEN Pest Control Logo"
-                width={124}
-                height={67}
-                priority
+            <Link href="/" className="flex items-center gap-3">
+              {/* Replace with your logo image: <Image src="/images/logo.png" ... /> */}
+              <img 
+                src="/images/transparent-bg.png" 
+                alt="HVAC Rescue Logo" 
+                className="h-20 w-auto" 
               />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8 items-center">
+          <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-medium transition-colors ${
-                  pathname === link.href
-                    ? 'text-[var(--color-primary)] font-bold'
-                    : 'text-gray-700 hover:text-[var(--color-primary)]'
-                }`}
+                className="text-white/90 hover:text-[var(--color-accent)] font-medium transition-colors"
               >
                 {link.label}
               </Link>
             ))}
-          </nav>
-
-          {/* Desktop CTA & Phone */}
-          <div className="hidden md:flex items-center space-x-6">
-            <a href="tel:8884282636" className="flex items-center text-[var(--color-primary)] font-bold text-lg hover:text-[var(--color-primary-light)]">
-              <Phone className="h-5 w-5 mr-2" />
-              (888) 428-AMEN
-            </a>
-            <Link 
-              href="/#contact" 
-              className="bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white px-6 py-3 rounded-md font-bold transition-colors shadow-md"
+            <a
+              href="tel:12054719474"
+              className="flex items-center text-[var(--color-warm)] font-bold text-lg hover:text-white transition-colors"
             >
-              Schedule Inspection
-            </Link>
-          </div>
+              <Phone className="h-5 w-5 mr-2" />
+              (205) 471-9474
+            </a>
+          </nav>
 
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-700 hover:text-[var(--color-primary)] focus:outline-none"
+              className="text-white hover:text-[var(--color-accent)] focus:outline-none"
             >
               <span className="sr-only">Open main menu</span>
               {isMobileMenuOpen ? (
@@ -85,38 +67,28 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <div className="md:hidden bg-[var(--color-primary)]/95 backdrop-blur-md border-t border-white/10">
+          <div className="px-4 pt-4 pb-3 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-3 py-2 text-base font-medium rounded-md ${
-                  pathname === link.href
-                    ? 'text-[var(--color-primary)] bg-blue-50 font-bold'
-                    : 'text-gray-700 hover:text-[var(--color-primary)] hover:bg-gray-50'
-                }`}
+                className="block px-3 py-3 text-base font-medium text-white/90 hover:text-[var(--color-accent)] hover:bg-white/5 rounded-md transition-colors"
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <div className="pt-4 pb-4 border-t border-gray-100 mb-2">
-            <div className="flex items-center justify-center px-4">
-              <a href="tel:8884282636" className="flex items-center text-[var(--color-primary)] font-bold text-lg">
-                <Phone className="h-5 w-5 mr-2" />
-                (888) 428-AMEN
-              </a>
-            </div>
-            <div className="mt-4 px-4 flex justify-center">
-              <Link 
-                href="/#contact" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full text-center bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white px-6 py-3 rounded-md font-bold shadow-md"
+          <div className="pt-2 pb-4 border-t border-white/10">
+            <div className="flex items-center justify-center px-4 py-3">
+              <a
+                href="tel:12054719474"
+                className="flex items-center text-[var(--color-warm)] font-bold text-lg"
               >
-                Schedule Free Inspection
-              </Link>
+                <Phone className="h-5 w-5 mr-2" />
+                (205) 471-9474
+              </a>
             </div>
           </div>
         </div>

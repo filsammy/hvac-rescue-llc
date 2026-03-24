@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,9 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "AMEN Pest Control | Los Angeles' Most Trusted",
-  description: "Eco-friendly & pet-friendly pest control in the LA area. A+ BBB Rating. Free inspections available.",
+  title: "HVAC Rescue LLC | Jasper AL — Your Comfort is Our Mission",
+  description: "Professional AC repair, heating repair, HVAC installation, and maintenance. Serving Walker County, Jasper, Cullman County, and Cullman, AL. Call (205) 471-9474.",
 };
 
 export default function RootLayout({
@@ -27,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased min-h-screen flex flex-col`}
       >
         <Header />
         <main className="flex-grow">
